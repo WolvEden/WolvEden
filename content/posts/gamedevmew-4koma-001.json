@@ -2,7 +2,7 @@
   "slug": "gamedevmew-4koma-001",
   "category": "comics",
   "status": "published",
-  "date": "2026-12-09",
+  "date": "2026-11-25",
   "title_th": "GameDevMew 4-Koma | ตอนที่ 1: ประตู 47 บาน",
   "title_en": "GameDevMew 4-Koma | EP.001: 47 Doors",
   "summary_th": "ถ้าต้องแก้ประตู 47 บานใน Unity เราจำเป็นต้องแก้ทีละบานจริงหรือ? มารู้จัก Prefab ผ่านเรื่องราวของมิวกับ Woona ในการ์ตูนสี่ช่องตอนแรกกันครับ",
@@ -10,6 +10,7 @@
   "topic_th": "Prefab ใน Unity และการลดต้นทุนการแก้ไขงาน",
   "topic_en": "Unity Prefabs and the Cost of Change",
   "author": "GameDevMew",
+  "series_id": "gamedevmew-4koma",
   "series": "GameDevMew 4-Koma",
   "episode": 1,
   "featured": true,
@@ -27,6 +28,5 @@
     "Prefab Variant",
     "Shared Material",
     "Cost of Change"
-  ],
-  "series_id": "gamedevmew-4koma"
+  ]
 }
