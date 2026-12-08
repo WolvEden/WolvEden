@@ -1,0 +1,21 @@
+{
+  "slug": "playtest-feedback",
+  "category": "articles",
+  "status": "published",
+  "date": "2026-12-05",
+  "title_th": "Playtest Feedback",
+  "title_en": "Playtest Feedback",
+  "summary_th": "เนื้อหาตัวอย่างสำหรับทดสอบหน้า Journal ยังไม่ใช่โพสต์จริง",
+  "summary_en": "Sample content for the Journal preview. Not an actual published post.",
+  "topic_th": "Playtest Feedback",
+  "topic_en": "Playtest Feedback",
+  "author": "WolvEden",
+  "series": "",
+  "featured": false,
+  "body_th": "ยังไม่ได้ใส่เนื้อหาหรือภาพต้นฉบับ",
+  "body_en": "Original article or artwork not included.",
+  "symbol": "QA",
+  "tags": [
+    "Game Development"
+  ]
+}

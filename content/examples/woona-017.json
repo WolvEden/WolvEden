@@ -1,0 +1,22 @@
+{
+  "slug": "woona-017",
+  "category": "comics",
+  "status": "published",
+  "date": "2026-12-06",
+  "title_th": "Woona Comics · ตอนที่ 17",
+  "title_en": "Woona Comics · EP.17",
+  "summary_th": "เนื้อหาตัวอย่างสำหรับทดสอบหน้า Journal ยังไม่ใช่โพสต์จริง",
+  "summary_en": "Sample content for the Journal preview. Not an actual published post.",
+  "topic_th": "Safe Area",
+  "topic_en": "Safe Area",
+  "author": "GameDevMew",
+  "series": "GameDevMew Comics",
+  "episode": 17,
+  "featured": false,
+  "body_th": "ยังไม่ได้ใส่เนื้อหาหรือภาพต้นฉบับ",
+  "body_en": "Original article or artwork not included.",
+  "symbol": "UI",
+  "tags": [
+    "Game Development"
+  ]
+}

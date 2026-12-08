@@ -1,0 +1,21 @@
+{
+  "slug": "remains-perspective",
+  "category": "devlogs",
+  "status": "published",
+  "date": "2026-12-06",
+  "title_th": "From 2D to 3D",
+  "title_en": "From 2D to 3D",
+  "summary_th": "เนื้อหาตัวอย่างสำหรับทดสอบหน้า Journal ยังไม่ใช่โพสต์จริง",
+  "summary_en": "Sample content for the Journal preview. Not an actual published post.",
+  "topic_th": "From 2D to 3D",
+  "topic_en": "From 2D to 3D",
+  "author": "WolvEden",
+  "series": "",
+  "featured": false,
+  "body_th": "ยังไม่ได้ใส่เนื้อหาหรือภาพต้นฉบับ",
+  "body_en": "Original article or artwork not included.",
+  "symbol": "3D",
+  "tags": [
+    "Game Development"
+  ]
+}

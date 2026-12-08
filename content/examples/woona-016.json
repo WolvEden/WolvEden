@@ -1,0 +1,22 @@
+{
+  "slug": "woona-016",
+  "category": "comics",
+  "status": "published",
+  "date": "2026-12-05",
+  "title_th": "Woona Comics · ตอนที่ 16",
+  "title_en": "Woona Comics · EP.16",
+  "summary_th": "เนื้อหาตัวอย่างสำหรับทดสอบหน้า Journal ยังไม่ใช่โพสต์จริง",
+  "summary_en": "Sample content for the Journal preview. Not an actual published post.",
+  "topic_th": "Sprite Atlas",
+  "topic_en": "Sprite Atlas",
+  "author": "GameDevMew",
+  "series": "GameDevMew Comics",
+  "episode": 16,
+  "featured": false,
+  "body_th": "ยังไม่ได้ใส่เนื้อหาหรือภาพต้นฉบับ",
+  "body_en": "Original article or artwork not included.",
+  "symbol": "2D",
+  "tags": [
+    "Game Development"
+  ]
+}

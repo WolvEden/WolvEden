@@ -1,0 +1,27 @@
+{
+  "slug": "woona-019",
+  "category": "comics",
+  "status": "draft",
+  "date": "2026-12-09",
+  "title_th": "",
+  "title_en": "",
+  "summary_th": "",
+  "summary_en": "",
+  "topic_th": "",
+  "topic_en": "",
+  "author": "GameDevMew",
+  "series": "GameDevMew Comics",
+  "episode": 19,
+  "featured": false,
+  "cover_image": "",
+  "comic_image": "",
+  "comic_image_en": "",
+  "alt_th": "",
+  "alt_en": "",
+  "body_th": "",
+  "body_en": "",
+  "tags": [
+    "Unity",
+    "Game Development"
+  ]
+}

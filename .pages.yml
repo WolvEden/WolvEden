@@ -1,0 +1,105 @@
+# Pages CMS — edit develop until the website is approved.
+# This repository is PUBLIC. Drafts and uploaded source assets are not private.
+media:
+  input: content/media
+  output: /uploads
+content:
+  - name: posts
+    label: Journal Posts
+    type: collection
+    path: content/posts
+    format: json
+    filename: '{fields.slug}.json'
+    subfolders: false
+    view:
+      primary: title_th
+      fields: [title_th, category, episode, status, date]
+      default: { sort: date, order: desc }
+    fields:
+      - name: slug
+        label: 'URL Slug (do not change after publishing)'
+        type: string
+        required: true
+        description: 'Example: woona-019. Lowercase English, numbers and hyphens.'
+      - name: category
+        label: 'Content Type'
+        type: select
+        required: true
+        default: comics
+        options:
+          values: [comics, devlogs, articles, studio]
+      - name: status
+        label: 'Publication Status'
+        type: select
+        required: true
+        default: draft
+        options:
+          values: [draft, published]
+        description: 'Published and due posts appear on the next successful build.'
+      - name: date
+        label: 'Publish Date'
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: title_th
+        label: 'Title (TH)'
+        type: string
+        required: true
+      - name: title_en
+        label: 'Title (EN)'
+        type: string
+      - name: summary_th
+        label: 'Summary (TH)'
+        type: text
+        required: true
+      - name: summary_en
+        label: 'Summary (EN)'
+        type: text
+      - name: topic_th
+        label: 'Topic (TH)'
+        type: string
+      - name: topic_en
+        label: 'Topic (EN)'
+        type: string
+      - name: author
+        label: 'Author'
+        type: string
+        required: true
+        default: GameDevMew
+      - name: series
+        label: 'Series (required for comics)'
+        type: string
+        default: GameDevMew Comics
+      - name: episode
+        label: 'Episode Number (comics only)'
+        type: number
+      - name: featured
+        label: 'Feature on Journal'
+        type: boolean
+        default: false
+      - name: cover_image
+        label: 'Cover / Thumbnail (optional)'
+        type: image
+      - name: comic_image
+        label: 'Comic Image (TH; required for comics)'
+        type: image
+      - name: comic_image_en
+        label: 'Comic Image (optional EN)'
+        type: image
+      - name: alt_th
+        label: 'Image Description (TH; required for comics)'
+        type: text
+      - name: alt_en
+        label: 'Image Description (EN)'
+        type: text
+      - name: body_th
+        label: 'Post Content (TH)'
+        type: rich-text
+      - name: body_en
+        label: 'Post Content (EN)'
+        type: rich-text
+      - name: tags
+        label: 'Tags'
+        type: string
+        list: true

@@ -1,0 +1,21 @@
+{
+  "slug": "hello-from-the-den",
+  "category": "studio",
+  "status": "published",
+  "date": "2026-12-04",
+  "title_th": "Hello from the Den",
+  "title_en": "Hello from the Den",
+  "summary_th": "เนื้อหาตัวอย่างสำหรับทดสอบหน้า Journal ยังไม่ใช่โพสต์จริง",
+  "summary_en": "Sample content for the Journal preview. Not an actual published post.",
+  "topic_th": "Hello from the Den",
+  "topic_en": "Hello from the Den",
+  "author": "WolvEden",
+  "series": "",
+  "featured": false,
+  "body_th": "ยังไม่ได้ใส่เนื้อหาหรือภาพต้นฉบับ",
+  "body_en": "Original article or artwork not included.",
+  "symbol": "WE",
+  "tags": [
+    "Game Development"
+  ]
+}

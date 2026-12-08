@@ -1,0 +1,13 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {loadPosts,publishedPosts,referencedMedia} from "../src/lib/content.mjs";
+import {buildPages,markdown} from "../src/lib/render.mjs";
+const home=readFileSync("index.html","utf8");
+const sample={slug:"test",category:"comics",status:"published",date:"2026-01-01",title_th:"test",summary_th:"summary",author:"test",series:"GameDevMew Comics",episode:1,comic_image:"/uploads/test.webp",alt_th:"description"};
+const entry=post=>({name:post.slug+".json",post});
+test("draft and future posts never create routes",()=>{assert.equal(publishedPosts([entry({...sample,status:"draft"}),entry({...sample,date:"2030-01-01"})],{today:"2026-12-08"}).length,0);});
+test("missing media and invalid paths fail before deployment",()=>{assert.throws(()=>publishedPosts([entry(sample)],{exists:()=>false}));assert.throws(()=>publishedPosts([entry({...sample,comic_image:"/uploads/../x.webp"})]));});
+test("new published episode updates Home, Journal, Comics and reader navigation",()=>{const p2={...sample,slug:"test-2",episode:2};const posts=publishedPosts([entry(sample),entry(p2)]);const pages=buildPages(home,posts);assert.equal(pages.length,5);for(const page of pages.slice(0,3))assert.ok(page.html.includes("/journal/comics/test-2/"));assert.ok(pages.find(p=>p.route==="journal/comics/test/").html.includes("Next"));});
+test("demo separated, Home scripts and logo preserved",()=>{const posts=loadPosts({demo:true});const pages=buildPages(home,posts,{demo:true});assert.equal(pages.length,9);assert.ok(pages[0].html.includes("data:audio/mpeg;base64,"));assert.ok(pages[0].html.includes('src="/Logo2.png"'));assert.ok(pages.every(p=>p.html.includes("noindex")));assert.ok(pages.every(p=>!p.html.includes("/journal/comics/woona-019/")));});
+test("Markdown does not execute raw HTML",()=>{assert.ok(markdown("<script>alert(1)</script>").includes("&lt;script&gt;"));assert.ok(!markdown("[bad](javascript:alert)").includes("href="));assert.deepEqual(referencedMedia({...sample,body_th:"![image](/uploads/second.webp)"}),["/uploads/test.webp","/uploads/second.webp"]);});

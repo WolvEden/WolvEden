@@ -1,0 +1,16 @@
+---
+import { readFileSync } from "node:fs";
+import { loadPosts } from "../lib/content.mjs";
+import { buildPages } from "../lib/render.mjs";
+export function getStaticPaths(){
+  const demo=process.env.JOURNAL_DEMO==="1";
+  const preview=process.env.JOURNAL_PREVIEW==="1"||demo;
+  return buildPages(readFileSync("index.html","utf8"),loadPosts({demo}),{demo,preview}).map(page=>({params:{path:page.route?page.route.slice(0,-1):undefined},props:{html:page.html}}));
+}
+const {html}=Astro.props;
+const head=html.match(/<head>([\s\S]*?)<\/head>/i)?.[1]??"";
+const body=html.match(/<body([^>]*)>([\s\S]*?)<\/body>/i);
+const attribute=name=>body?.[1].match(new RegExp(name+'="([^"]*)"'))?.[1];
+---
+<!doctype html>
+<html lang="en"><head><Fragment set:html={head} /></head><body class={attribute("class")} data-page={attribute("data-page")} data-scene={attribute("data-scene")}><Fragment set:html={body?.[2]??""} /></body></html>
