@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {loadPosts,publishedPosts,referencedMedia,mediaPath,mediaUrl} from "../src/lib/content.mjs";
+import {publicationInstant,nextPublication} from "../src/lib/publication.mjs";
 import {loadSeries,validateSeries,groupSeries} from "../src/lib/series.mjs";
 import {buildPages,markdown} from "../src/lib/render.mjs";
 const home=readFileSync("index.html","utf8");
@@ -52,4 +53,25 @@ test("actual published content and series configuration build together",()=>{
   const pages=buildPages(home,posts,{seriesSettings:settings});
   assert.equal(new Set(pages.map(p=>p.route)).size,pages.length);
   for(const p of posts)assert.ok(pages.some(page=>page.route===p.route));
+});
+
+test("scheduled release uses Bangkok local time and exact boundary",()=>{
+  const post={...sample,status:"scheduled",date:"2030-01-02",publish_time:"18:00"};
+  const due=Date.parse("2030-01-02T11:00:00Z");
+  assert.equal(publicationInstant(post),due);
+  assert.equal(publishedPosts([entry(post)],{now:due-1}).length,0);
+  assert.equal(publishedPosts([entry(post)],{now:due}).length,1);
+  assert.equal(nextPublication([entry(post)],due-1),"2030-01-02T11:00:00.000Z");
+  assert.equal(nextPublication([entry(post)],due),null);
+  const pages=buildPages(home,publishedPosts([entry(post)],{now:due-1}));
+  assert.ok(!pages.some(p=>p.route==="journal/comics/test/"));
+  assert.ok(pages.every(p=>!p.html.includes("/uploads/test.webp")));
+});
+test("legacy published posts release at Bangkok midnight; drafts never release",()=>{
+  const p={...sample,date:"2030-01-02"};
+  assert.equal(publicationInstant(p),Date.parse("2030-01-01T17:00:00Z"));
+  assert.equal(nextPublication([entry({...p,status:"draft"})],0),null);
+  for(const time of ["","24:00","18:60","6:00",undefined])assert.throws(()=>publicationInstant({...p,status:"scheduled",publish_time:time}));
+  assert.throws(()=>publicationInstant({...p,date:"2030-02-30"}));
+  assert.throws(()=>publishedPosts([entry({...p,status:"scheduled",publish_time:"18:00"})],{now:0,exists:()=>false}));
 });

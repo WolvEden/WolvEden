@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
+import { publicationInstant, nextPublication } from "./publication.mjs";
 
 export const categories = {
   "comics": [
@@ -42,13 +43,15 @@ export function referencedMedia(p){
   return [...new Set(paths)];
 }
 
-export function publishedPosts(entries,{demo=false,today=new Intl.DateTimeFormat("sv-SE",{timeZone:"Asia/Bangkok"}).format(new Date()),exists=()=>true}={}) {
+export function publishedPosts(entries,{demo=false,now=Date.now(),today,exists=()=>true}={}) {
+  // Legacy date-only callers use the end of the supplied Bangkok date.
+  if(today!==undefined)now=Date.parse(today+"T23:59:59.999+07:00");
+  if(!Number.isFinite(now))throw Error("Invalid build clock");
   const posts=[], routes=new Set(), episodes=new Set();
   for(const {name,post:p} of entries){
-    if(!["draft","published"].includes(p.status))throw Error(name+": invalid status");
-    if(p.status==="draft")continue;
-    if(!/^\d{4}-\d{2}-\d{2}$/.test(p.date||"")||!Number.isFinite(Date.parse(p.date))||new Date(p.date).toISOString().slice(0,10)!==p.date)throw Error(name+": invalid date");
-    if(p.date>today)continue;
+    const due=publicationInstant(p,name);
+    if(due===null)continue;
+    // Validate future posts immediately, then exclude them until due.
     if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug||"")||name!==p.slug+".json"||!Object.hasOwn(categories,p.category))throw Error(name+": invalid slug/category/filename");
     for(const key of ["title_th","summary_th","author"])if(typeof p[key]!=="string"||!p[key].trim())throw Error(name+": "+key+" is required");
     for(const key of ["title_en","summary_en","topic_th","topic_en","body_th","body_en","alt_th","alt_en","series"])if(p[key]!=null&&typeof p[key]!=="string")throw Error(name+": invalid "+key);
@@ -67,13 +70,22 @@ export function publishedPosts(entries,{demo=false,today=new Intl.DateTimeFormat
     }
     const route="journal/"+p.category+"/"+p.slug+"/";
     if(routes.has(route))throw Error(name+": duplicate route");
-    routes.add(route); posts.push({...p,route,demo});
+    routes.add(route); if(due<=now)posts.push({...p,route,demo});
   }
-  return posts.sort((a,b)=>b.date.localeCompare(a.date)||(b.episode||0)-(a.episode||0)||a.slug.localeCompare(b.slug));
+  return posts.sort((a,b)=>publicationInstant(b)-publicationInstant(a)||(b.episode||0)-(a.episode||0)||a.slug.localeCompare(b.slug));
 }
 
-export function loadPosts({demo=false}={}) {
+export function readPostEntries({demo=false}={}) {
   const dir=demo?"content/examples":"content/posts";
-  const entries=readdirSync(dir).filter(name=>name.endsWith(".json")).map(name=>({name,post:JSON.parse(readFileSync(resolve(dir,name),"utf8"))}));
-  return publishedPosts(entries,{demo,exists:path=>existsSync(resolve("content/media",path.slice("/uploads/".length)))});
+  return readdirSync(dir).filter(name=>name.endsWith(".json")).map(name=>({name,post:JSON.parse(readFileSync(resolve(dir,name),"utf8"))}));
+}
+
+export function loadPublication({demo=false,now=Date.now()}={}) {
+  const entries=readPostEntries({demo});
+  const posts=publishedPosts(entries,{demo,now,exists:path=>existsSync(resolve("content/media",path.slice("/uploads/".length)))});
+  return {posts,manifest:{version:1,next_due_at:demo?null:nextPublication(entries,now)}};
+}
+
+export function loadPosts(options={}) {
+  return loadPublication(options).posts;
 }

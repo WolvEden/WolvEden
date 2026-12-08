@@ -13,7 +13,7 @@ content:
     subfolders: false
     view:
       primary: title_th
-      fields: [title_th, category, episode, status, date]
+      fields: [title_th, category, episode, status, date, publish_time]
       default: { sort: date, order: desc }
     fields:
       - name: slug
@@ -34,14 +34,21 @@ content:
         required: true
         default: draft
         options:
-          values: [draft, published]
-        description: 'Published and due posts appear on the next successful build.'
+          values: [draft, published, scheduled]
+        description: 'Draft: hidden. Published: visible on or after Publish Date (00:00 Bangkok). Scheduled: waits for date and time. Status stays scheduled after release.'
       - name: date
         label: 'Publish Date'
         type: date
         required: true
         options:
           format: yyyy-MM-dd
+      - name: publish_time
+        label: 'Publish Time (Bangkok, UTC+7)'
+        type: string
+        description: 'For scheduled posts only. Enter 24-hour HH:mm, for example 18:00. Required when status is scheduled.'
+        pattern:
+          regex: '^(?:[01][0-9]|2[0-3]):[0-5][0-9]$'
+          message: 'Use HH:mm, for example 18:00.'
       - name: title_th
         label: 'Title (TH)'
         type: string

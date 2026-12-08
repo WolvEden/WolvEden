@@ -1,0 +1,14 @@
+# Optional CLI deployment; dashboard guide needs no CLI.
+name = "wolveden-journal-scheduler"
+main = "worker.mjs"
+compatibility_date = "2026-12-08"
+workers_dev = false
+
+[triggers]
+crons = ["*/5 * * * *"]
+
+[vars]
+SITE_URL = "https://wolveden-staging.pages.dev"
+
+# Add the real namespace ID under [[kv_namespaces]] locally.
+# Use wrangler secret put DEPLOY_HOOK_URL; do not commit credentials.

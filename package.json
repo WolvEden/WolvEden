@@ -1,6 +1,6 @@
 {
   "name": "wolveden-journal",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,7 +12,7 @@
     "build:offline": "node scripts/build-static.mjs",
     "build:astro": "astro build && node scripts/copy-legacy.mjs",
     "demo": "node scripts/build-static.mjs --demo",
-    "test": "node --test scripts/content.test.mjs"
+    "test": "node --test scripts/*.test.mjs"
   },
   "devDependencies": {
     "astro": "^6.0.0"

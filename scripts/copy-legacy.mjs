@@ -14,9 +14,9 @@ export function copyLegacy(output,posts,{preview=false,seriesSettings=[]}={}){
     mkdirSync(dirname(target),{recursive:true});
     cpSync(resolve("content/media",relative),target);
   }
+  writeFileSync(resolve(output,"_headers"),"/journal/schedule.json\n  Cache-Control: no-store, max-age=0\n"+(preview?"/*\n  X-Robots-Tag: noindex, nofollow\n":""));
   if(preview){
     writeFileSync(resolve(output,"robots.txt"),"User-agent: *\nDisallow: /\n");
-    writeFileSync(resolve(output,"_headers"),"/*\n  X-Robots-Tag: noindex, nofollow\n");
   }
 }
 if(process.argv[1]&&resolve(process.argv[1])===resolve("scripts/copy-legacy.mjs")){
