@@ -96,3 +96,23 @@
 @media(max-width:850px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.series-head{grid-template-columns:1fr 220px}}
 @media(max-width:600px){.journal-container{padding-inline:18px}.journal-page-hero{padding:110px 0 40px}.journal-hero-layout,.series-head,.featured-story{grid-template-columns:1fr}.journal-orbit{display:none}.story-grid{grid-template-columns:1fr}.featured-cover{min-height:220px}.series-head{padding-top:110px}.series-visual{height:190px;transform:none}.latest-header{align-items:flex-start;flex-direction:column;gap:8px}.reader-header{padding-top:110px}.reader-actions{grid-template-columns:1fr;gap:8px}.reader-actions>span:empty{display:none}.article-cover{height:210px}.story-card-cover{height:200px}}
 @media(prefers-reduced-motion:reduce){.story-card{transition:none}.story-card:hover{transform:none}}
+
+/* Comic library — full artwork stays uncropped unless an editor opts into cover. */
+.journal-cover-image.fit-contain {object-fit:contain;object-position:center;background:#28252e}
+.journal-cover-image.fit-cover {object-fit:cover}
+.series-head {grid-template-columns:minmax(0,1fr) 320px}
+.series-head .journal-heading {overflow-wrap:anywhere}
+.series-visual {transform:none; background:#28242f}
+.series-identity {height:100%;min-height:175px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center;background:radial-gradient(ellipse at 90% 0%,#a84b8f36,transparent 65%),linear-gradient(140deg,#292636,#3b2b48);color:#f8f1f8}
+.series-identity-label {font:700 11px/1.4 var(--font-heading);letter-spacing:.12em;text-transform:uppercase;color:#d8a6cd;margin-bottom:10px}
+.series-identity-title {font:700 clamp(20px,2.8vw,33px)/1.2 var(--font-heading);overflow-wrap:anywhere}
+.series-identity-accent {font:700 clamp(28px,4vw,44px)/1.2 var(--font-heading);color:#ed9bd5}
+.series-identity-rule {width:44px;height:2px;background:#c66aa9;margin-top:16px}
+.series-directory-head {grid-template-columns:1fr}
+.episode-toolbar {display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:22px}
+.episode-toolbar h2 {margin:0}
+.episode-sort-label {display:flex;align-items:center;gap:8px;font-size:13px;color:#c3b6c7}
+.episode-sort {color:#e9dce9;background:#26242d;border:1px solid #514356;border-radius:10px;padding:8px 12px;font:inherit}
+.episode-grid .story-card-cover {height:260px}
+@media(max-width:850px){.series-head{grid-template-columns:minmax(0,1fr) 220px}.series-directory-head{grid-template-columns:1fr}}
+@media(max-width:600px){.series-head{grid-template-columns:1fr}.episode-grid .story-card-cover{height:250px}.series-visual{height:190px}}

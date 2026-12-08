@@ -21,13 +21,23 @@ export const categories = {
 };
 
 export function mediaPath(value) {
-  return typeof value==="string" && /^\/uploads\/(?:[\w.-]+\/)*[\w.-]+\.(webp|png|jpe?g|gif|avif)$/i.test(value) && !value.split("/").some(part=>part==="."||part==="..");
+  if (typeof value !== "string" || !value.startsWith("/uploads/")) return false;
+  const parts = value.slice("/uploads/".length).split("/");
+  // Permit common CMS filenames (including Thai and spaces), not URL escapes or traversal.
+  return parts.every(part => part !== "." && part !== ".." &&
+    part.trim().length > 0 && /^[\p{L}\p{M}\p{N}_. -]+$/u.test(part)) &&
+    /\.(webp|png|jpe?g|gif|avif)$/i.test(parts.at(-1));
+}
+
+export function mediaUrl(path) {
+  if (!mediaPath(path)) throw Error("Invalid media path: " + path);
+  return path.split("/").map(encodeURIComponent).join("/");
 }
 
 export function referencedMedia(p){
   const paths=[p.cover_image,p.comic_image,p.comic_image_en].filter(Boolean);
   for(const body of [p.body_th,p.body_en]){
-    for(const m of String(body||"").matchAll(/\]\((\/uploads\/[^)\s]+)\)/g))paths.push(m[1]);
+    for(const m of String(body||"").matchAll(/\]\((\/uploads\/[^)\r\n]+)\)/g))paths.push(m[1]);
   }
   return [...new Set(paths)];
 }
@@ -44,12 +54,14 @@ export function publishedPosts(entries,{demo=false,today=new Intl.DateTimeFormat
     for(const key of ["title_en","summary_en","topic_th","topic_en","body_th","body_en","alt_th","alt_en","series"])if(p[key]!=null&&typeof p[key]!=="string")throw Error(name+": invalid "+key);
     if(p.tags!=null&&(!Array.isArray(p.tags)||p.tags.some(t=>typeof t!=="string")))throw Error(name+": invalid tags");
     if(p.category==="comics"){
-      if(!Number.isInteger(p.episode)||p.episode<1||!p.series?.trim())throw Error(name+": comic requires series and episode");
-      const key=p.series+":"+p.episode;
+      if(!Number.isInteger(p.episode)||p.episode<1||(!p.series?.trim()&&!p.series_id?.trim()))throw Error(name+": comic requires series and episode");
+      const key=(p.series_id||p.series)+":"+p.episode;
       if(episodes.has(key))throw Error(name+": duplicate episode");
       episodes.add(key);
       if(!demo&&(!p.comic_image||!p.alt_th?.trim()))throw Error(name+": comic image and Thai alt text required");
     }else if(!p.body_th?.trim()&&!p.body_en?.trim())throw Error(name+": article body required");
+    if(p.series_id!=null && (typeof p.series_id!=="string" || (p.series_id && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.series_id))))throw Error(name+": invalid series ID");
+    if(p.thumbnail_fit && !["contain","cover"].includes(p.thumbnail_fit))throw Error(name+": invalid thumbnail fit");
     for(const path of referencedMedia(p)){
       if(!mediaPath(path)||!exists(path))throw Error(name+": invalid or missing media: "+path);
     }

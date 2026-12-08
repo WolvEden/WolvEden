@@ -5,6 +5,7 @@
     document.querySelectorAll("[data-copy-en][data-copy-th]").forEach(n=>n.textContent=n.dataset[lang==="th"?"copyTh":"copyEn"]);
     document.querySelectorAll("[data-content-lang]").forEach(n=>n.hidden=n.dataset.contentLang!==lang);
     document.querySelectorAll("[data-placeholder-en]").forEach(n=>{n.placeholder=n.dataset[lang==="th"?"placeholderTh":"placeholderEn"];n.setAttribute("aria-label",n.dataset[lang==="th"?"labelTh":"labelEn"]);});
+    document.querySelectorAll("[data-option-en]").forEach(n=>n.textContent=n.dataset[lang==="th"?"optionTh":"optionEn"]);
     filter();
   }
   const grid=document.getElementById("archiveGrid"),search=document.getElementById("journalSearch"),count=document.getElementById("resultsCount"),empty=document.getElementById("archiveEmpty");
@@ -20,6 +21,15 @@
   }
   buttons.forEach(b=>b.addEventListener("click",()=>{category=b.dataset.filter;buttons.forEach(x=>x.setAttribute("aria-pressed",String(x===b)));filter();}));
   search?.addEventListener("input",filter);
+  const episodeSort=document.getElementById("episodeSort");
+  const episodeGrid=document.getElementById("episodeGrid");
+  episodeSort?.addEventListener("change",()=>{
+    if(!episodeGrid)return;
+    const direction=episodeSort.value==="asc"?1:-1;
+    const episodes=[...episodeGrid.querySelectorAll("[data-episode]")];
+    episodes.sort((a,b)=>direction*(Number(a.dataset.episode)-Number(b.dataset.episode)));
+    episodes.forEach(episode=>episodeGrid.append(episode));
+  });
   if(home){
     apply(document.documentElement.lang);
     document.addEventListener("wolveden:languagechange",e=>apply(e.detail?.language||document.documentElement.lang));

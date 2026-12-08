@@ -67,10 +67,19 @@ content:
         type: string
         required: true
         default: GameDevMew
+      - name: series_id
+        label: 'Comic Series'
+        type: reference
+        description: 'Select a series from Series Settings. Required for new comics; not needed for articles.'
+        options:
+          collection: series_settings
+          value: '{fields.id}'
+          label: '{fields.name}'
+          search: 'fields.name,fields.id'
       - name: series
-        label: 'Series (required for comics)'
+        label: 'Legacy Series Name (old posts only)'
         type: string
-        default: GameDevMew Comics
+        description: 'Kept for compatibility. Use Comic Series for new posts.'
       - name: episode
         label: 'Episode Number (comics only)'
         type: number
@@ -81,6 +90,12 @@ content:
       - name: cover_image
         label: 'Cover / Thumbnail (optional)'
         type: image
+      - name: thumbnail_fit
+        label: 'Thumbnail Display'
+        type: select
+        options:
+          values: [contain, cover]
+        description: 'Contain shows the full image. Cover fills the card and may crop the edges. Leave blank for automatic.'
       - name: comic_image
         label: 'Comic Image (TH; required for comics)'
         type: image
@@ -101,5 +116,52 @@ content:
         type: rich-text
       - name: tags
         label: 'Tags'
+        type: string
+        list: true
+  - name: series_settings
+    label: Series Settings
+    type: collection
+    path: content/series
+    format: json
+    filename: '{fields.id}.json'
+    subfolders: false
+    view:
+      primary: name
+      fields: [name, id, author]
+      sort: [name]
+    fields:
+      - name: id
+        label: 'Series ID (keep unchanged after publishing)'
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          message: 'Use lowercase English letters, numbers and hyphens.'
+      - name: name
+        label: 'Series Name'
+        type: string
+        required: true
+      - name: heading
+        label: 'Heading'
+        type: string
+        required: true
+      - name: accent
+        label: 'Heading Accent (optional)'
+        type: string
+      - name: subtitle_th
+        label: 'Subtitle (TH)'
+        type: text
+      - name: subtitle_en
+        label: 'Subtitle (EN)'
+        type: text
+      - name: cover_image
+        label: 'Series Cover (optional)'
+        type: image
+      - name: author
+        label: 'Author'
+        type: string
+        required: true
+      - name: aliases
+        label: 'Legacy Series Names (keep old aliases)'
         type: string
         list: true

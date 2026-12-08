@@ -1,11 +1,12 @@
 ---
 import { readFileSync } from "node:fs";
 import { loadPosts } from "../lib/content.mjs";
+import { loadSeries } from "../lib/series.mjs";
 import { buildPages } from "../lib/render.mjs";
 export function getStaticPaths(){
   const demo=process.env.JOURNAL_DEMO==="1";
   const preview=process.env.JOURNAL_PREVIEW==="1"||demo;
-  return buildPages(readFileSync("index.html","utf8"),loadPosts({demo}),{demo,preview}).map(page=>({params:{path:page.route?page.route.slice(0,-1):undefined},props:{html:page.html}}));
+  return buildPages(readFileSync("index.html","utf8"),loadPosts({demo}),{demo,preview,seriesSettings:loadSeries()}).map(page=>({params:{path:page.route?page.route.slice(0,-1):undefined},props:{html:page.html}}));
 }
 const {html}=Astro.props;
 const head=html.match(/<head>([\s\S]*?)<\/head>/i)?.[1]??"";
