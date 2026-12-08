@@ -1,0 +1,31 @@
+{
+  "slug": "gamedevmew-4koma-001",
+  "category": "comics",
+  "status": "draft",
+  "date": "2026-12-09",
+  "title_th": "GameDevMew 4-Koma | ตอนที่ 1: ประตู 47 บาน",
+  "title_en": "GameDevMew 4-Koma | EP.001: 47 Doors",
+  "summary_th": "ถ้าต้องแก้ประตู 47 บานใน Unity เราจำเป็นต้องแก้ทีละบานจริงหรือ? มารู้จัก Prefab ผ่านเรื่องราวของมิวกับ Woona ในการ์ตูนสี่ช่องตอนแรกกันครับ",
+  "summary_en": "Need to update 47 doors in Unity? Do you really have to change them one by one? Discover how Prefabs work with Mew and Woona in the first episode of GameDevMew 4-Koma.",
+  "topic_th": "Prefab ใน Unity และการลดต้นทุนการแก้ไขงาน",
+  "topic_en": "Unity Prefabs and the Cost of Change",
+  "author": "GameDevMew",
+  "series": "GameDevMew 4-Koma",
+  "episode": 1,
+  "featured": true,
+  "comic_image": "/uploads/4-Koma 001 New.jpg",
+  "alt_th": "การ์ตูนสี่ช่อง GameDevMew 4-Koma ตอนที่ 1 ประตู 47 บาน มิวและ Woona เรียนรู้การใช้ Prefab เพื่อแก้ไขประตูหลายบานใน Unity พร้อมมุกเกี่ยวกับการใช้ Material ร่วมกัน",
+  "alt_en": "GameDevMew 4-Koma episode 1, 47 Doors. A four-panel comic featuring Mew and Woona learning how to update multiple doors using Unity Prefabs, with a humorous twist about shared materials.",
+  "body_th": "ยินดีต้อนรับสู่ GameDevMew 4-Koma ครับ!\n\nซีรีส์การ์ตูนสี่ช่องที่จะพาทุกคนไปเรียนรู้เรื่องราวเกี่ยวกับ Unity การพัฒนาเกม และเรื่องเล็ก ๆ ที่คนทำเกมมักเจอระหว่างทาง ผ่านตัวละครมิวและ Woona โดยจะมาเจอกันทุกวันพุธครับ\n\nสำหรับตอนแรก เรามาเริ่มกันที่เรื่องพื้นฐานที่มีประโยชน์มากในการพัฒนาเกมอย่าง Prefab กันครับ\n\n## ทำไมเราถึงควรใช้ Prefab?\n\nลองนึกภาพว่าเราสร้างประตูไว้ในฉากทั้งหมด 47 บาน แล้ววันหนึ่งต้องกลับมาแก้ไขประตูทุกบานให้เหมือนกัน\n\nถ้าเราสร้าง GameObject แต่ละชิ้นแยกกัน การแก้ไขครั้งเดียวอาจกลายเป็นงานที่ต้องทำซ้ำถึง 47 ครั้ง\n\nแต่ Prefab ช่วยให้เราสร้างต้นแบบของ GameObject ที่สามารถนำกลับมาใช้ซ้ำได้ เมื่อแก้ไขต้นแบบ การเปลี่ยนแปลงก็สามารถส่งต่อไปยัง Prefab Instance ที่อ้างอิงต้นแบบนั้นได้ โดยขึ้นอยู่กับ Override ของแต่ละ Instance\n\n## คำศัพท์ที่ควรรู้\n\n- **Prefab Asset** — ต้นแบบของ GameObject ที่เก็บไว้ใน Project\n- **Prefab Instance** — GameObject ที่สร้างขึ้นจาก Prefab และยังเชื่อมโยงกับต้นแบบ\n- **Override** — การกำหนดคุณสมบัติบางอย่างของ Instance ให้แตกต่างจากต้นแบบ\n- **Prefab Variant** — Prefab ที่สืบทอดคุณสมบัติจาก Prefab อีกตัวหนึ่ง และสามารถปรับรายละเอียดเพิ่มเติมได้\n\nเช่น เราอาจมี Prefab ประตูหลัก แล้วสร้าง Variant สำหรับประตูไม้ ประตูเหล็ก หรือประตูที่ล็อกอยู่ โดยไม่ต้องเริ่มสร้างทุกอย่างใหม่ทั้งหมด\n\n## ระวังเรื่อง Shared Material ด้วยนะ!\n\nGameObject หลายชิ้นสามารถอ้างอิง Material Asset เดียวกันได้ หากเราแก้ไข Material Asset นั้น วัตถุอื่นที่ใช้ Material เดียวกันก็อาจเปลี่ยนตามไปด้วย แม้ว่าจะไม่ได้มาจาก Prefab เดียวกันก็ตาม\n\nดังนั้นการเปลี่ยนแปลงที่เกิดขึ้นพร้อมกัน ไม่ได้มาจากระบบ Prefab เสมอไป เราควรเข้าใจด้วยว่าแต่ละ GameObject กำลังอ้างอิง Asset อะไรร่วมกันอยู่บ้าง\n\n## คิดเผื่อวันที่ต้องกลับมาแก้\n\nประโยชน์ของ Prefab ไม่ได้มีแค่การสร้าง GameObject ซ้ำได้รวดเร็ว แต่ยังช่วยลดต้นทุนในการกลับมาแก้ไขงาน หรือ Cost of Change ในอนาคตด้วย\n\nเวลาเราสร้างอะไรสักอย่างในเกม ลองถามตัวเองดูครับว่า ถ้าวันหนึ่งต้องแก้สิ่งนี้พร้อมกันหลายสิบชิ้น เราเตรียมโครงสร้างไว้รองรับแล้วหรือยัง?\n\nพบกับ GameDevMew 4-Koma ตอนใหม่ได้ทุกวันพุธครับ 🐺",
+  "body_en": "Welcome to GameDevMew 4-Koma!\n\nThis weekly four-panel comic explores Unity, game development, and the little challenges developers encounter along the way, featuring Mew and Woona. Join us for a new episode every Wednesday!\n\nFor our first episode, let's explore one of Unity's most useful fundamentals: Prefabs.\n\n## Why Should We Use Prefabs?\n\nImagine placing 47 doors in a scene, only to discover later that every single one needs the same change.\n\nIf each door was created as an independent GameObject, one change could turn into 47 repetitive tasks.\n\nA Prefab allows us to create a reusable GameObject template. Changes made to the original Prefab can propagate to its instances, depending on the overrides applied to each instance.\n\n## Key Terms to Know\n\n- **Prefab Asset** — A reusable GameObject template stored in the project.\n- **Prefab Instance** — A GameObject created from a Prefab that remains connected to its source asset.\n- **Override** — A change that allows an instance to have properties different from its source Prefab.\n- **Prefab Variant** — A Prefab that inherits properties from another Prefab while allowing additional customizations.\n\nFor example, we could create a base door Prefab and use variants for wooden doors, metal doors, or locked doors without rebuilding everything from scratch.\n\n## Watch Out for Shared Materials!\n\nMultiple GameObjects can reference the same Material Asset. Editing that asset can affect other objects using it, even if those objects belong to different Prefabs.\n\nNot every change that affects multiple objects comes from the Prefab system. Understanding which assets your GameObjects share is equally important.\n\n## Design with Future Changes in Mind\n\nPrefabs are not just about creating reusable GameObjects faster. They also help reduce the cost of making changes later in development.\n\nThe next time you create something for your game, ask yourself: if I need to change dozens of these objects later, will my current setup make that easy?\n\nSee you next Wednesday for another episode of GameDevMew 4-Koma! 🐺",
+  "tags": [
+    "GameDevMew",
+    "4-Koma",
+    "Unity",
+    "Game Development",
+    "Prefab",
+    "Prefab Variant",
+    "Shared Material",
+    "Cost of Change"
+  ]
+}
